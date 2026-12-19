@@ -1081,7 +1081,7 @@
     // =========================================================================
     // الإعدادات الأساسية (رابط الـ API ورقم الواتساب)
     // =========================================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbyXPz9yKDKKJoWf64gcBY2Qmop1SUX9LdWVqyDbfDZH0QHUdYpF71g7eUUKj72pVjUg/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwUpNuVgKjKCXHNHYZdI5g8hF56gbsKyJLfKJVpPFKj0RKfslezIY5P-n5RjOB1zrkT/exec";
 
     // ضع رقم الواتساب الخاص بك هنا بصيغة دولية بدون علامة + (مثال: 218912345678 أو 249912345678)
     const WHATSAPP_NUMBER = "249998040864";
@@ -1530,6 +1530,26 @@
       }
     }
 
+
+    // 4. جلب رصيد المحفظة من ورقة Wallets في Google Sheets (أو تسجيل الحساب تلقائياً برصيد 0)
+    async function loadWalletBalanceFromSheet() {
+      const balanceEl = document.getElementById("walletBalance");
+      const accId = getOrCreateAccountId();
+      const customerName = localStorage.getItem("hma_customer_name") || "زبون";
+      try {
+        const res = await fetch(`${API_URL}?action=wallet&account_id=${encodeURIComponent(accId)}&customer_name=${encodeURIComponent(customerName)}`);
+        const data = await res.json();
+        if (data.ok && typeof data.balance !== "undefined") {
+          balanceEl.textContent = Number(data.balance).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+        }
+      } catch (err) {
+        console.error("خطأ في جلب رصيد المحفظة:", err);
+      }
+    }
+
     // Initialization
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("accountIdText").textContent = getOrCreateAccountId();
@@ -1543,6 +1563,7 @@
 
       renderProducts();
       loadProductsFromSheet();
+      loadWalletBalanceFromSheet();
     });
   </script>
 </body>
