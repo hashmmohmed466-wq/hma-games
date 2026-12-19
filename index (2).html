@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HMA Games | متجر شحن الألعاب والبطاقات الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-1: #D4AF37;
+      --gold-2: #B8860B;
+      --gold-3: #F3E5AB;
+      --gold-dark: #996515;
+      --bg-dark: #0F0D0A;
+      --bg-card: #1A1610;
+      --bg-card-2: #241E15;
+      --text-main: #FDF8E7;
+      --text-muted: #B8AB8E;
+      --border-gold: rgba(212, 175, 55, 0.25);
+      --danger: #E05252;
+      --success: #38B778;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 85px;
+      min-height: 100vh;
+    }
+
+    /* Header & Wallet Card */
+    .top-header {
+      background: linear-gradient(135deg, #1E180F 0%, #2C2212 50%, #16120B 100%);
+      padding: 18px 16px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-1), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #1A140A;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-3);
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .wallet-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .wallet-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .wallet-balance {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-topup {
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-1), var(--gold-2));
+      color: #1A140A;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .btn-topup:active {
+      transform: scale(0.96);
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      padding: 0 16px;
+      margin-top: -16px;
+    }
+
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 16px 8px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-dark));
+      color: #141008;
+      border-color: transparent;
+    }
+
+    /* Sync status badge */
+    .sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 16px 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-3);
+    }
+
+    .sync-status {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(212, 175, 55, 0.1);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .product-card:active {
+      transform: scale(0.96);
+    }
+
+    .product-card:hover {
+      border-color: var(--gold-1);
+    }
+
+    .fav-icon {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #2B2214, #17120A);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .out-badge {
+      position: absolute;
+      bottom: 6px;
+      left: 4px;
+      right: 4px;
+      background: rgba(224, 82, 82, 0.92);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+
+    .product-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      min-height: 32px;
+    }
+
+    /* Views (Orders, Favorites, Account) */
+    .view-section {
+      display: none;
+      padding: 16px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .list-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .list-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-3);
+      border: 1px solid var(--border-gold);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #14110C;
+      border-top: 1px solid var(--border-gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px 12px;
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item.active {
+      color: var(--gold-1);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .nav-item span.icon {
+      font-size: 18px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--bg-card);
+      border-top: 2px solid var(--gold-1);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px 18px 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      color: var(--gold-3);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-3);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-1);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pkg-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .pkg-card.selected {
+      border-color: var(--gold-1);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .pkg-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pkg-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-1);
+      margin-top: 3px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-1), var(--gold-2));
+      color: #1A140A;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #231C11;
+      color: var(--gold-3);
+      border: 1px solid var(--gold-1);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="brand-row">
+      <div class="brand-logo">
+        <div class="logo-badge">HMA</div>
+        <div class="brand-title">
+          <h1>HMA Games</h1>
+          <p id="greetingText">أهلاً بك في متجر الشحن الرقمي</p>
+        </div>
+      </div>
+      <div style="font-size: 20px;">👑</div>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-info">
+        <span>رصيد المحفظة</span>
+        <div class="wallet-balance">
+          <span id="walletBalance">0.00</span>
+          <small style="font-size:13px; color:var(--text-muted);">د.ل / ج.س</small>
+        </div>
+      </div>
+      <button class="btn-topup" onclick="openTopupModal()">+ شحن</button>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو بطاقة أو اشتراك..." oninput="renderProducts()" />
+    </div>
+  </div>
+
+  <!-- HOME VIEW -->
+  <main id="view-home" class="view-section active" style="padding: 0;">
+    <div class="categories">
+      <button class="cat-btn active" onclick="setCategory('all', this)">الكل</button>
+      <button class="cat-btn" onclick="setCategory('games', this)">ألعاب</button>
+      <button class="cat-btn" onclick="setCategory('subs', this)">اشتراكات وبرامج</button>
+      <button class="cat-btn" onclick="setCategory('cards', this)">بطاقات وإنترنت</button>
+    </div>
+
+    <div class="sync-bar">
+      <h2 class="section-title">كل المنتجات</h2>
+      <span id="syncStatus" class="sync-status">جاري التحديث...</span>
+    </div>
+
+    <div id="productsGrid" class="products-grid"></div>
+  </main>
+
+  <!-- ORDERS VIEW -->
+  <section id="view-orders" class="view-section">
+    <h2 class="section-title" style="margin-bottom: 12px;">طلباتي</h2>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- FAVORITES VIEW -->
+  <section id="view-favorites" class="view-section">
+    <h2 class="section-title" style="margin-bottom: 12px;">المفضلة</h2>
+    <div id="favoritesGrid" class="products-grid" style="padding: 0;"></div>
+  </section>
+
+  <!-- ACCOUNT VIEW -->
+  <section id="view-account" class="view-section">
+    <h2 class="section-title" style="margin-bottom: 12px;">الحساب</h2>
+    <div class="list-card">
+      <div class="form-group">
+        <label>اسمك (يظهر مع طلباتك)</label>
+        <input type="text" id="customerNameInput" class="form-control" placeholder="اكتب اسمك هنا" onchange="saveCustomerName()" />
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+        الأسعار تتحدث تلقائياً حسب سعر الصرف اليومي. السعر المعتمد هو السعر الظاهر لحظة تنفيذ الطلب.
+      </p>
+    </div>
+  </section>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalGameTitle">شحن اللعبة</h3>
+        <button class="close-btn" onclick="closeModal('orderModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>اختر الباقة</label>
+        <div id="packagesGrid" class="packages-grid"></div>
+      </div>
+
+      <div class="form-group">
+        <label id="playerIdLabel">معرّف اللاعب (Player ID)</label>
+        <input type="text" id="playerIdInput" class="form-control" placeholder="أدخل المعرّف بدقة" />
+      </div>
+
+      <div class="form-group">
+        <label>ملاحظات (اختياري)</label>
+        <input type="text" id="orderNotesInput" class="form-control" placeholder="أي تفاصيل إضافية..." />
+      </div>
+
+      <button id="submitOrderBtn" class="btn-submit" onclick="submitOrder()">إرسال الطلب الآن</button>
+    </div>
+  </div>
+
+  <!-- Topup Wallet Modal -->
+  <div id="topupModal" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>شحن رصيد المحفظة</h3>
+        <button class="close-btn" onclick="closeModal('topupModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>طريقة الدفع</label>
+        <select id="topupMethod" class="form-control">
+          <option value="تداول">تداول</option>
+          <option value="موبي كاش">موبي كاش</option>
+          <option value="سداد">سداد</option>
+          <option value="بنكك">بنكك</option>
+          <option value="فوري">فوري</option>
+          <option value="USDT (TRC20)">USDT (TRC20)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>المبلغ</label>
+        <input type="number" id="topupAmount" class="form-control" placeholder="مثال: 100" min="1" />
+      </div>
+
+      <div class="form-group">
+        <label>رقم العملية / الإيصال</label>
+        <input type="text" id="topupRef" class="form-control" placeholder="أدخل رقم المرجع بعد التحويل" />
+      </div>
+
+      <button id="submitTopupBtn" class="btn-submit" onclick="submitTopup()">إرسال طلب الشحن</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="switchView('home', this)">
+      <span class="icon">🏠</span>
+      <span>الرئيسية</span>
+    </div>
+    <div class="nav-item" onclick="switchView('orders', this)">
+      <span class="icon">🧾</span>
+      <span>طلباتي</span>
+    </div>
+    <div class="nav-item" onclick="switchView('favorites', this)">
+      <span class="icon">❤️</span>
+      <span>المفضلة</span>
+    </div>
+    <div class="nav-item" onclick="switchView('account', this)">
+      <span class="icon">👤</span>
+      <span>الحساب</span>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // رابط Google Apps Script API المربوط بشيت HMA Games Backend
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbyXPz9yKDKKJoWf64gcBY2Qmop1SUX9LdWVqyDbfDZH0QHUdYpF71g7eUUKj72pVjUg/exec";
+
+    // قائمة افتراضية احتياطية (تظهر فوراً حتى يتم التحديث من الشيت)
+    const defaultCatalog = [
+      { id: "pubg_id", category: "games", name: "ببجي موبايل عبر ID", icon: "🎯", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
+        { name: "60 شدة", price: 8 }, { name: "325 شدة", price: 38 }, { name: "660 شدة", price: 75 }
+      ]},
+      { id: "pubg_cards", category: "games", name: "بطاقات ببجي العالمية", icon: "🎫", status: "active", inputLabel: "البريد الإلكتروني أو رقم واتساب", packages: [
+        { name: "60 شدة (كود)", price: 8.5 }, { name: "325 شدة (كود)", price: 40 }
+      ]},
+      { id: "ff_auto", category: "games", name: "شحن فري فاير (فوري)", icon: "🔥", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
+        { name: "100 جوهرة", price: 7.5 }, { name: "310 جوهرة", price: 22 }, { name: "520 جوهرة", price: 36 }
+      ]},
+      { id: "ff_manual", category: "games", name: "شحن فري فاير (يدوي)", icon: "💎", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
+        { name: "100 جوهرة", price: 7 }, { name: "520 جوهرة", price: 34 }
+      ]},
+      { id: "efootball", category: "games", name: "شحن eFOOTBALL", icon: "⚽", status: "active", inputLabel: "البريد / بيانات الحساب", packages: [
+        { name: "130 كوينز", price: 10 }, { name: "550 كوينز", price: 38 }
+      ]},
+      { id: "codm", category: "games", name: "كول أوف ديوتي موبايل", icon: "🪖", status: "active", inputLabel: "معرّف اللاعب (OpenID)", packages: [
+        { name: "80 CP", price: 9 }, { name: "420 CP", price: 42 }
+      ]},
+      { id: "coc", category: "games", name: "Clash of Clans", icon: "🛡️", status: "active", inputLabel: "وسم اللاعب (#Tag)", packages: [
+        { name: "80 جوهرة", price: 8 }, { name: "500 جوهرة", price: 38 }
+      ]},
+      { id: "cr", category: "games", name: "كلاش رويال", icon: "👑", status: "active", inputLabel: "وسم اللاعب (#Tag)", packages: [
+        { name: "80 جوهرة", price: 8 }, { name: "Pass Royale", price: 42 }
+      ]},
+      { id: "brawl", category: "games", name: "براول ستارز", icon: "⭐", status: "active", inputLabel: "وسم اللاعب (#Tag)", packages: [
+        { name: "30 جوهرة", price: 14 }, { name: "80 جوهرة", price: 35 }
+      ]},
+      { id: "blood_global", category: "games", name: "بلود سترايك العالمي", icon: "🔫", status: "active", inputLabel: "معرّف اللاعب (ID)", packages: [
+        { name: "100 ذهب", price: 8 }, { name: "500 ذهب", price: 36 }
+      ]},
+      { id: "yalla_ludo", category: "games", name: "مجوهرات يلا لودو", icon: "🎲", status: "out_of_stock", inputLabel: "معرّف اللاعب (ID)", packages: [
+        { name: "830 ماسة", price: 15 }
+      ]},
+      { id: "chatgpt", category: "subs", name: "ChatGPT Plus", icon: "🤖", status: "active", inputLabel: "البريد الإلكتروني للحساب", packages: [
+        { name: "اشتراك شهر واحد", price: 150 }
+      ]},
+      { id: "capcut", category: "subs", name: "CapCut Pro", icon: "🎬", status: "active", inputLabel: "البريد الإلكتروني", packages: [
+        { name: "اشتراك شهري", price: 45 }, { name: "اشتراك سنوي", price: 350 }
+      ]},
+      { id: "adobe", category: "subs", name: "Adobe Creative Cloud", icon: "🎨", status: "active", inputLabel: "البريد الإلكتروني", packages: [
+        { name: "اشتراك شهري", price: 95 }
+      ]},
+      { id: "telegram", category: "subs", name: "تلغرام Premium", icon: "✈️", status: "active", inputLabel: "معرّف تلغرام (@username)", packages: [
+        { name: "3 أشهر", price: 95 }, { name: "سنة كاملة", price: 290 }
+      ]},
+      { id: "duolingo", category: "subs", name: "Duolingo Super", icon: "🦉", status: "out_of_stock", inputLabel: "البريد الإلكتروني", packages: [
+        { name: "اشتراك شهري", price: 30 }
+      ]},
+      { id: "tiktok", category: "cards", name: "عملات تيك توك", icon: "🎵", status: "active", inputLabel: "معرّف تيك توك (@username)", packages: [
+        { name: "70 عملة", price: 7.5 }, { name: "350 عملة", price: 34 }, { name: "700 عملة", price: 66 }
+      ]},
+      { id: "starlink", category: "cards", name: "باقات ستارلينك", icon: "🛰️", status: "active", inputLabel: "البريد المرتبط بالطبق", packages: [
+        { name: "تجديد باقة شهري", price: 480 }
+      ]},
+      { id: "psn", category: "cards", name: "بطاقة بلايستيشن PSN", icon: "🎮", status: "active", inputLabel: "البريد أو واتساب للاستلام", packages: [
+        { name: "بطاقة 10$", price: 75 }, { name: "بطاقة 20$", price: 148 }
+      ]},
+      { id: "itunes", category: "cards", name: "بطاقات آيتونز iTunes", icon: "🍎", status: "active", inputLabel: "البريد أو واتساب للاستلام", packages: [
+        { name: "بطاقة 10$", price: 76 }, { name: "بطاقة 25$", price: 185 }
+      ]}
+    ];
+
+    let catalog = [...defaultCatalog];
+    let currentCategory = "all";
+    let favorites = JSON.parse(localStorage.getItem("hma_favs") || "[]");
+    let localOrders = JSON.parse(localStorage.getItem("hma_orders") || "[]");
+    let selectedProduct = null;
+    let selectedPackage = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    function saveCustomerName() {
+      const name = document.getElementById("customerNameInput").value.trim();
+      localStorage.setItem("hma_customer_name", name);
+      document.getElementById("greetingText").textContent = name ? `صباح الخير يا ${name}` : "أهلاً بك في متجر الشحن الرقمي";
+      showToast("تم حفظ الاسم");
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function toggleFav(e, id) {
+      e.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("hma_favs", JSON.stringify(favorites));
+      renderProducts();
+      renderFavorites();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const filtered = catalog.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد منتجات مطابقة لبحثك</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isFav = favorites.includes(p.id);
+        const isOut = p.status === "out_of_stock";
+        return `
+          <div class="product-card" onclick="openOrderModal('${p.id}')">
+            <div class="fav-icon" onclick="toggleFav(event, '${p.id}')">${isFav ? "❤️" : "🤍"}</div>
+            <div class="product-thumb">
+              ${p.icon || "🎮"}
+              ${isOut ? `<div class="out-badge">نفد من المخزون</div>` : ""}
+            </div>
+            <div class="product-name">${p.name}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFavorites() {
+      const grid = document.getElementById("favoritesGrid");
+      const favItems = catalog.filter(p => favorites.includes(p.id));
+      if (!favItems.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد منتجات في المفضلة بعد</div>`;
+        return;
+      }
+      grid.innerHTML = favItems.map(p => `
+        <div class="product-card" onclick="openOrderModal('${p.id}')">
+          <div class="fav-icon" onclick="toggleFav(event, '${p.id}')">❤️</div>
+          <div class="product-thumb">${p.icon || "🎮"}</div>
+          <div class="product-name">${p.name}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      if (!localOrders.length) {
+        list.innerHTML = `<div class="empty-state">لم تقم بأي طلبات بعد</div>`;
+        return;
+      }
+      list.innerHTML = localOrders.map(o => `
+        <div class="list-card">
+          <div class="list-card-header">
+            <strong style="color:var(--gold-3); font-size:14px;">${o.game_name}</strong>
+            <span class="status-pill">${o.status}</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+            <div>رقم الطلب: <b style="color:var(--text-main);">${o.order_id}</b></div>
+            <div>الباقة: ${o.package_name} — السعر: <b style="color:var(--gold-1);">${o.price_local}</b></div>
+            <div>المعرّف: ${o.player_id}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchView(viewName, navEl) {
+      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      navEl.classList.add("active");
+      if (viewName === "favorites") renderFavorites();
+      if (viewName === "orders") renderOrders();
+    }
+
+    function openOrderModal(productId) {
+      const product = catalog.find(p => p.id === productId);
+      if (!product) return;
+      if (product.status === "out_of_stock") {
+        showToast("عذراً، هذا المنتج نفد من المخزون حالياً");
+        return;
+      }
+      selectedProduct = product;
+      selectedPackage = product.packages[0] || null;
+      document.getElementById("modalGameTitle").textContent = product.name;
+      document.getElementById("playerIdLabel").textContent = product.inputLabel || "معرّف اللاعب / الحساب";
+      document.getElementById("playerIdInput").value = "";
+      document.getElementById("orderNotesInput").value = "";
+      renderPackages();
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById("packagesGrid");
+      grid.innerHTML = selectedProduct.packages.map((pkg, idx) => `
+        <div class="pkg-card ${selectedPackage && selectedPackage.name === pkg.name ? 'selected' : ''}" onclick="selectPackage(${idx})">
+          <div class="pkg-title">${pkg.name}</div>
+          <div class="pkg-price">${pkg.price} د.ل / ج.س</div>
+        </div>
+      `).join("");
+    }
+
+    function selectPackage(idx) {
+      selectedPackage = selectedProduct.packages[idx];
+      renderPackages();
+    }
+
+    function openTopupModal() {
+      document.getElementById("topupModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // =========================================================================
+    // 1. جلب المنتجات والأسعار المحدثة من Google Sheets
+    // =========================================================================
+    async function loadProductsFromSheet() {
+      const statusEl = document.getElementById("syncStatus");
+      try {
+        const res = await fetch(`${API_URL}?action=products`);
+        const data = await res.json();
+        if (data.ok && data.products && data.products.length > 0) {
+          // تجميع الباقات حسب اسم اللعبة
+          const grouped = {};
+          data.products.forEach(row => {
+            const key = row.game_name;
+            if (!grouped[key]) {
+              grouped[key] = {
+                id: row.id,
+                category: row.category || "games",
+                name: row.game_name,
+                icon: row.category === "subs" ? "✨" : (row.category === "cards" ? "🎫" : "🎮"),
+                status: row.status || "active",
+                inputLabel: row.category === "subs" ? "البريد الإلكتروني أو معرّف الحساب" : "معرّف اللاعب (Player ID)",
+                packages: []
+              };
+            }
+            grouped[key].packages.push({
+              name: row.package_name,
+              price: row.price_local
+            });
+          });
+          catalog = Object.values(grouped);
+          renderProducts();
+          statusEl.textContent = "🟢 محدث من الشيت";
+        } else {
+          statusEl.textContent = "🟡 قائمة افتراضية";
+        }
+      } catch (err) {
+        console.error("خطأ في جلب المنتجات:", err);
+        statusEl.textContent = "🟡 وضع غير متصل";
+      }
+    }
+
+    // =========================================================================
+    // 2. إرسال طلب شراء إلى ورقة Orders في Google Sheets
+    // =========================================================================
+    async function submitOrder() {
+      const playerId = document.getElementById("playerIdInput").value.trim();
+      const notes = document.getElementById("orderNotesInput").value.trim();
+      const customerName = localStorage.getItem("hma_customer_name") || "زبون";
+
+      if (!selectedPackage) {
+        showToast("يرجى اختيار الباقة أولاً");
+        return;
+      }
+      if (!playerId) {
+        showToast("يرجى إدخال المعرّف أو الحساب");
+        return;
+      }
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الإرسال...";
+
+      const payload = {
+        type: "order",
+        customer_name: customerName,
+        game_name: selectedProduct.name,
+        package_name: selectedPackage.name,
+        player_id: playerId,
+        price_local: selectedPackage.price,
+        notes: notes
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.ok) {
+          localOrders.unshift({
+            order_id: result.order_id,
+            game_name: selectedProduct.name,
+            package_name: selectedPackage.name,
+            player_id: playerId,
+            price_local: selectedPackage.price,
+            status: "قيد الانتظار"
+          });
+          localStorage.setItem("hma_orders", JSON.stringify(localOrders));
+          closeModal("orderModal");
+          showToast(`تم إرسال الطلب بنجاح! رقم: ${result.order_id}`);
+        } else {
+          showToast("خطأ: " + (result.error || "تعذر إرسال الطلب"));
+        }
+      } catch (err) {
+        showToast("تعذر الاتصال بالخادم، تأكد من الإنترنت");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال الطلب الآن";
+      }
+    }
+
+    // =========================================================================
+    // 3. إرسال طلب شحن محفظة إلى ورقة Wallet_Requests في Google Sheets
+    // =========================================================================
+    async function submitTopup() {
+      const method = document.getElementById("topupMethod").value;
+      const amount = Number(document.getElementById("topupAmount").value);
+      const refNo = document.getElementById("topupRef").value.trim();
+      const customerName = localStorage.getItem("hma_customer_name") || "زبون";
+
+      if (!amount || amount <= 0) {
+        showToast("يرجى إدخال مبلغ صحيح");
+        return;
+      }
+      if (!refNo) {
+        showToast("يرجى إدخال رقم العملية / الإيصال");
+        return;
+      }
+
+      const btn = document.getElementById("submitTopupBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الإرسال...";
+
+      const payload = {
+        type: "wallet",
+        customer_name: customerName,
+        method: method,
+        reference_no: refNo,
+        amount: amount
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.ok) {
+          closeModal("topupModal");
+          document.getElementById("topupAmount").value = "";
+          document.getElementById("topupRef").value = "";
+          showToast(`تم إرسال طلب الشحن! رقم: ${result.request_id}`);
+        } else {
+          showToast("خطأ: " + (result.error || "تعذر الإرسال"));
+        }
+      } catch (err) {
+        showToast("تعذر الاتصال بالخادم، تأكد من الإنترنت");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال طلب الشحن";
+      }
+    }
+
+    // Initialization
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedName = localStorage.getItem("hma_customer_name") || "";
+      if (savedName) {
+        document.getElementById("customerNameInput").value = savedName;
+        document.getElementById("greetingText").textContent = `صباح الخير يا ${savedName}`;
+      }
+      renderProducts();
+      loadProductsFromSheet();
+    });
+  </script>
+</body>
+</html>
