@@ -21,6 +21,7 @@
       --border-gold: rgba(212, 175, 55, 0.25);
       --danger: #E05252;
       --success: #38B778;
+      --whatsapp: #25D366;
     }
 
     * {
@@ -34,7 +35,7 @@
     body {
       background: var(--bg-dark);
       color: var(--text-main);
-      padding-bottom: 85px;
+      padding-bottom: 90px;
       min-height: 100vh;
     }
 
@@ -333,6 +334,189 @@
       font-size: 14px;
     }
 
+    /* Account Menu List */
+    .group-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-3);
+      margin: 14px 4px 8px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item:active {
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .menu-item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .menu-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .menu-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .menu-arrow {
+      color: var(--gold-1);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Profile Card in Account */
+    .profile-card {
+      background: linear-gradient(135deg, #241D11 0%, #3A2D15 55%, #1A150D 100%);
+      border: 1px solid var(--gold-1);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-1));
+      color: #1A140A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      border: 2px solid var(--gold-3);
+    }
+
+    .profile-meta h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-3);
+    }
+
+    .profile-meta p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .acc-id-row {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .btn-copy-id {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-3);
+      border: 1px solid var(--border-gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Social Icons Row */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .social-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .social-btn span.s-ico {
+      font-size: 20px;
+    }
+
+    .social-btn.wa {
+      border-color: rgba(37, 211, 102, 0.45);
+      background: rgba(37, 211, 102, 0.08);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 80px;
+      left: 16px;
+      background: var(--whatsapp);
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+      z-index: 45;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -393,7 +577,7 @@
       width: 100%;
       max-width: 500px;
       padding: 20px 18px 26px;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
     }
 
@@ -402,6 +586,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding-bottom: 10px;
     }
 
     .modal-header h3 {
@@ -419,6 +605,30 @@
       border-radius: 50%;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .policy-body {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--text-main);
+    }
+
+    .policy-body p {
+      margin-bottom: 10px;
+    }
+
+    .policy-body ul {
+      padding-right: 18px;
+      margin-bottom: 10px;
+    }
+
+    .policy-body li {
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    .policy-body li b {
+      color: var(--gold-3);
     }
 
     .form-group {
@@ -495,6 +705,39 @@
       margin-top: 6px;
     }
 
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .btn-email {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-1);
+      color: var(--gold-3);
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      direction: ltr;
+    }
+
     .btn-submit:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -541,7 +784,7 @@
         <span>رصيد المحفظة</span>
         <div class="wallet-balance">
           <span id="walletBalance">0.00</span>
-          <small style="font-size:13px; color:var(--text-muted);">د.ل / ج.س</small>
+          <small style="font-size:13px; color:var(--text-muted);">ج.س</small>
         </div>
       </div>
       <button class="btn-topup" onclick="openTopupModal()">+ شحن</button>
@@ -588,16 +831,136 @@
   <!-- ACCOUNT VIEW -->
   <section id="view-account" class="view-section">
     <h2 class="section-title" style="margin-bottom: 12px;">الحساب</h2>
-    <div class="list-card">
-      <div class="form-group">
-        <label>اسمك (يظهر مع طلباتك)</label>
-        <input type="text" id="customerNameInput" class="form-control" placeholder="اكتب اسمك هنا" onchange="saveCustomerName()" />
+
+    <!-- Profile Summary Card -->
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-avatar" id="avatarInitial">H</div>
+        <div class="profile-meta">
+          <h3 id="profileNameDisplay">زائر HMA Games</h3>
+          <p>عضو في متجر الشحن الرقمي</p>
+        </div>
       </div>
-      <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
-        الأسعار تتحدث تلقائياً حسب سعر الصرف اليومي. السعر المعتمد هو السعر الظاهر لحظة تنفيذ الطلب.
-      </p>
+      <div class="acc-id-row">
+        <span>رقم الحساب: <strong id="accountIdText" style="color:var(--gold-3);">HMA-100001</strong></span>
+        <button class="btn-copy-id" onclick="copyAccountId()">نسخ</button>
+      </div>
+    </div>
+
+    <!-- Personal & Help -->
+    <div class="group-label">حسابي والمساعدة</div>
+    <div class="menu-card">
+      <div class="menu-item" onclick="openProfileModal()">
+        <div class="menu-item-right">
+          <div class="menu-icon">👤</div>
+          <div>
+            <div class="menu-text">البيانات الشخصية</div>
+            <div class="menu-sub">تعديل الاسم الظاهر مع طلباتك</div>
+          </div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+      <div class="menu-item" onclick="openInfoModal('help')">
+        <div class="menu-item-right">
+          <div class="menu-icon">🎧</div>
+          <div>
+            <div class="menu-text">مركز المساعدة والدعم</div>
+            <div class="menu-sub">واتساب والبريد الرسمي</div>
+          </div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+      <div class="menu-item" onclick="openWhatsAppReport()">
+        <div class="menu-item-right">
+          <div class="menu-icon">🐞</div>
+          <div>
+            <div class="menu-text">الإبلاغ عن مشكلة</div>
+            <div class="menu-sub">تواصل مباشر عبر واتساب</div>
+          </div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+    </div>
+
+    <!-- About & Policies -->
+    <div class="group-label">HMA Games</div>
+    <div class="menu-card">
+      <div class="menu-item" onclick="openInfoModal('about')">
+        <div class="menu-item-right">
+          <div class="menu-icon">ℹ️</div>
+          <div class="menu-text">عن HMA Games</div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+      <div class="menu-item" onclick="openInfoModal('privacy')">
+        <div class="menu-item-right">
+          <div class="menu-icon">🛡️</div>
+          <div class="menu-text">سياسة الخصوصية</div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+      <div class="menu-item" onclick="openInfoModal('terms')">
+        <div class="menu-item-right">
+          <div class="menu-icon">📜</div>
+          <div class="menu-text">شروط الاستخدام</div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+      <div class="menu-item" onclick="openInfoModal('refund')">
+        <div class="menu-item-right">
+          <div class="menu-icon">↩️</div>
+          <div class="menu-text">سياسة الاسترجاع</div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+    </div>
+
+    <!-- App Actions -->
+    <div class="group-label">المتجر</div>
+    <div class="menu-card">
+      <div class="menu-item" onclick="shareStore()">
+        <div class="menu-item-right">
+          <div class="menu-icon">📤</div>
+          <div class="menu-text">مشاركة المتجر</div>
+        </div>
+        <span class="menu-arrow">‹</span>
+      </div>
+      <div class="menu-item" style="cursor:default;">
+        <div class="menu-item-right">
+          <div class="menu-icon">📱</div>
+          <div>
+            <div class="menu-text">نسخة المتجر</div>
+            <div class="menu-sub">HMA Games v2.1</div>
+          </div>
+        </div>
+        <span style="font-size:11px; color:var(--gold-1); font-weight:700;">محدث</span>
+      </div>
+    </div>
+
+    <!-- Follow / Contact -->
+    <div class="group-label">تواصل معنا وتابعنا</div>
+    <div class="social-grid">
+      <a class="social-btn wa" href="#" id="socialWaBtn" target="_blank" rel="noopener">
+        <span class="s-ico">💬</span>
+        <span>واتساب</span>
+      </a>
+      <a class="social-btn" href="mailto:Info@hmatrading-co.com">
+        <span class="s-ico">📧</span>
+        <span>البريد</span>
+      </a>
+      <a class="social-btn" href="https://hmatrading-co.com" target="_blank" rel="noopener">
+        <span class="s-ico">🌐</span>
+        <span>الموقع</span>
+      </a>
+      <a class="social-btn" href="#" onclick="shareStore(); return false;">
+        <span class="s-ico">🔗</span>
+        <span>مشاركة</span>
+      </a>
     </div>
   </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWaBtn" href="#" target="_blank" rel="noopener" class="wa-float" title="تواصل معنا عبر واتساب">💬</a>
 
   <!-- Order Modal -->
   <div id="orderModal" class="modal-overlay">
@@ -637,18 +1000,18 @@
       <div class="form-group">
         <label>طريقة الدفع</label>
         <select id="topupMethod" class="form-control">
+          <option value="بنكك">بنكك</option>
+          <option value="فوري">فوري</option>
           <option value="تداول">تداول</option>
           <option value="موبي كاش">موبي كاش</option>
           <option value="سداد">سداد</option>
-          <option value="بنكك">بنكك</option>
-          <option value="فوري">فوري</option>
           <option value="USDT (TRC20)">USDT (TRC20)</option>
         </select>
       </div>
 
       <div class="form-group">
         <label>المبلغ</label>
-        <input type="number" id="topupAmount" class="form-control" placeholder="مثال: 100" min="1" />
+        <input type="number" id="topupAmount" class="form-control" placeholder="مثال: 12900" min="1" />
       </div>
 
       <div class="form-group">
@@ -657,6 +1020,32 @@
       </div>
 
       <button id="submitTopupBtn" class="btn-submit" onclick="submitTopup()">إرسال طلب الشحن</button>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>البيانات الشخصية</h3>
+        <button class="close-btn" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>اسمك (يظهر مع طلباتك)</label>
+        <input type="text" id="customerNameInput" class="form-control" placeholder="اكتب اسمك هنا" />
+      </div>
+      <button class="btn-submit" onclick="saveCustomerName()">حفظ التغييرات</button>
+    </div>
+  </div>
+
+  <!-- Info / Legal Modal -->
+  <div id="infoModal" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">عنوان</h3>
+        <button class="close-btn" onclick="closeModal('infoModal')">✕</button>
+      </div>
+      <div id="infoModalBody" class="policy-body"></div>
     </div>
   </div>
 
@@ -682,71 +1071,88 @@
 
   <script>
     // =========================================================================
-    // رابط Google Apps Script API المربوط بشيت HMA Games Backend
+    // الإعدادات الأساسية (رابط الـ API ورقم الواتساب)
     // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbyXPz9yKDKKJoWf64gcBY2Qmop1SUX9LdWVqyDbfDZH0QHUdYpF71g7eUUKj72pVjUg/exec";
 
-    // قائمة افتراضية احتياطية (تظهر فوراً حتى يتم التحديث من الشيت)
+    // ضع رقم الواتساب الخاص بك هنا بصيغة دولية بدون علامة + (مثال: 218912345678 أو 249912345678)
+    const WHATSAPP_NUMBER = "249998040864";
+    const SUPPORT_EMAIL = "Info@hmatrading-co.com";
+
+    function buildWaLink(text) {
+      const msg = encodeURIComponent(text || "مرحباً، أود الاستفسار عن خدمات متجر HMA Games.");
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    // محتوى الصفحات القانونية والتعريفية لمتجر HMA Games
+    const infoContents = {
+      about: {
+        title: "عن HMA Games",
+        html: `
+          <p><b>HMA Games</b> هي منصة رقمية متخصصة في توفير خدمات شحن الألعاب الإلكترونية، البطاقات الرقمية، واشتراكات البرامج والتطبيقات العالمية بأسعار تنافسية وتنفيذ سريع.</p>
+          <p>تندرج المنصة ضمن منظومة خدمات <b>شركة HMA Trading Co.</b>، ونسعى من خلالها إلى تقديم تجربة شراء رقمية آمنة، واضحة، ومرنة للمستخدمين، مع دعم فني مباشر وتحديث مستمر للأسعار والباقات وفق متغيرات السوق.</p>
+        `
+      },
+      privacy: {
+        title: "سياسة الخصوصية",
+        html: `
+          <p>نحن في <b>HMA Games</b> نحترم خصوصية مستخدمينا ونلتزم بحماية بياناتهم الشخصية واستخدامها فقط لتقديم الخدمات وإتمام الطلبات.</p>
+          <ul>
+            <li><b>البيانات التي نجمعها:</b> نقتصر على جمع البيانات الضرورية لإتمام طلبك، مثل الاسم، معرّف اللاعب (Player ID) أو البريد الإلكتروني الخاص بالخدمة المطلوبة، وتفاصيل التحويل المالي (رقم الإيصال أو المرجع) عند شحن المحفظة.</li>
+            <li><b>كيفية استخدام البيانات:</b> تُستخدم هذه البيانات حصراً لتنفيذ طلبات الشحن، توثيق العمليات في سجل الطلبات، والتواصل معك عند الحاجة لمتابعة طلب أو حل مشكلة فنية.</li>
+            <li><b>مشاركة البيانات:</b> لا نقوم ببيع أو تأجير أو مشاركة بياناتك الشخصية مع أي طرف ثالث لأغراض تسويقية، ولا نطلب منك كلمات المرور الخاصة بحساباتك إلا في الخدمات التي تتطلب دخولاً مباشراً وبموافقتك المسبقة.</li>
+            <li><b>التخزين المحلي:</b> يستخدم المتجر التخزين المحلي في متصفحك لحفظ اسمك، المفضلة، وسجل طلباتك لتسهيل وصولك إليها في الزيارات القادمة.</li>
+          </ul>
+        `
+      },
+      terms: {
+        title: "شروط الاستخدام",
+        html: `
+          <p>باستخدامك لمنصة <b>HMA Games</b> وتقديم أي طلب عبرها، فإنك توافق على الشروط التالية:</p>
+          <ul>
+            <li><b>دقة البيانات:</b> يتحمل المستخدم المسؤولية الكاملة عن صحة معرّف اللاعب (Player ID) أو البريد الإلكتروني أو رقم الحساب المدخل عند الطلب. لا تتحمل المنصة مسؤولية الشحن إلى حساب خاطئ بسبب خطأ في الإدخال من قِبل العميل.</li>
+            <li><b>الأسعار والتحديثات:</b> تتغير أسعار الباقات والبطاقات الرقمية بشكل دوري تبعاً لأسعار الصرف والموردين العالميين. السعر المعتمد هو السعر الظاهر في المتجر لحظة تأكيد وإرسال الطلب.</li>
+            <li><b>شحن المحفظة:</b> يتم التحقق من طلبات شحن المحفظة ومطابقة أرقام العمليات قبل إضافة الرصيد. أي محاولة لتقديم إيصالات غير صحيحة أو مكررة تعرض الحساب للحظر النهائي.</li>
+            <li><b>سوء الاستخدام:</b> تحتفظ إدارة <b>HMA Games</b> بالحق في رفض أو إلغاء أي طلب يشتبه في مخالفته للقوانين أو شروط مزودي الألعاب والخدمات.</li>
+          </ul>
+        `
+      },
+      refund: {
+        title: "سياسة الاسترجاع والاستبدال",
+        html: `
+          <p>نظراً للطبيعة الرقمية للخدمات المقدمة عبر <b>HMA Games</b>، تخضع عمليات الاسترجاع للضوابط التالية:</p>
+          <ul>
+            <li><b>بعد التنفيذ:</b> لا يمكن إلغاء أو استرجاع أو استبدال أي طلب بعد إتمام عملية الشحن أو تسليم الكود الرقمي بنجاح، لأن البطاقات والأرصدة الرقمية غير قابلة للإرجاع من المصدر.</li>
+            <li><b>قبل التنفيذ:</b> يمكن طلب إلغاء الطلب واسترداد المبلغ إلى رصيد المحفظة فقط إذا كان الطلب لا يزال في حالة «قيد الانتظار» ولم يتم البدء في تنفيذه.</li>
+            <li><b>حالات التعذر أو نفاد المخزون:</b> في حال تعذر تنفيذ الطلب لأي سبب تقني أو بسبب نفاد الباقة بعد الدفع، يُعاد المبلغ بالكامل إلى محفظة العميل أو يُسترد عبر نفس وسيلة الدفع المتفق عليها.</li>
+            <li><b>مدة المراجعة:</b> يتم البت في طلبات المراجعة أو الشكاوى المالية خلال فترة تتراوح عادةً بين 24 إلى 48 ساعة عمل بعد استلام رقم الطلب وإثبات الدفع.</li>
+          </ul>
+        `
+      },
+      help: {
+        title: "مركز المساعدة والدعم",
+        html: `
+          <p>في حال واجهت تأخيراً في تنفيذ طلب، أو خطأ تقنياً في المتجر، أو كنت بحاجة للاستفسار عن باقة معينة، فريق الدعم متاح لمساعدتك عبر واتساب أو البريد الرسمي:</p>
+          <a class="btn-wa" href="${buildWaLink("مرحباً فريق دعم HMA Games، أحتاج إلى مساعدة بخصوص:")}" target="_blank" rel="noopener">
+            💬 تواصل معنا عبر واتساب الآن
+          </a>
+          <a class="btn-email" href="mailto:${SUPPORT_EMAIL}">
+            📧 ${SUPPORT_EMAIL}
+          </a>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:10px; text-align:center;">
+            يرجى تزويدنا برقم الطلب (مثال: ORD-123456) لتسريع خدمتك.
+          </p>
+        `
+      }
+    };
+
+    // قائمة افتراضية احتياطية
     const defaultCatalog = [
       { id: "pubg_id", category: "games", name: "ببجي موبايل عبر ID", icon: "🎯", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
-        { name: "60 شدة", price: 8 }, { name: "325 شدة", price: 38 }, { name: "660 شدة", price: 75 }
+        { name: "60 شدة", price: 8 }, { name: "325 شدة", price: 38 }
       ]},
-      { id: "pubg_cards", category: "games", name: "بطاقات ببجي العالمية", icon: "🎫", status: "active", inputLabel: "البريد الإلكتروني أو رقم واتساب", packages: [
-        { name: "60 شدة (كود)", price: 8.5 }, { name: "325 شدة (كود)", price: 40 }
-      ]},
-      { id: "ff_auto", category: "games", name: "شحن فري فاير (فوري)", icon: "🔥", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
-        { name: "100 جوهرة", price: 7.5 }, { name: "310 جوهرة", price: 22 }, { name: "520 جوهرة", price: 36 }
-      ]},
-      { id: "ff_manual", category: "games", name: "شحن فري فاير (يدوي)", icon: "💎", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
-        { name: "100 جوهرة", price: 7 }, { name: "520 جوهرة", price: 34 }
-      ]},
-      { id: "efootball", category: "games", name: "شحن eFOOTBALL", icon: "⚽", status: "active", inputLabel: "البريد / بيانات الحساب", packages: [
-        { name: "130 كوينز", price: 10 }, { name: "550 كوينز", price: 38 }
-      ]},
-      { id: "codm", category: "games", name: "كول أوف ديوتي موبايل", icon: "🪖", status: "active", inputLabel: "معرّف اللاعب (OpenID)", packages: [
-        { name: "80 CP", price: 9 }, { name: "420 CP", price: 42 }
-      ]},
-      { id: "coc", category: "games", name: "Clash of Clans", icon: "🛡️", status: "active", inputLabel: "وسم اللاعب (#Tag)", packages: [
-        { name: "80 جوهرة", price: 8 }, { name: "500 جوهرة", price: 38 }
-      ]},
-      { id: "cr", category: "games", name: "كلاش رويال", icon: "👑", status: "active", inputLabel: "وسم اللاعب (#Tag)", packages: [
-        { name: "80 جوهرة", price: 8 }, { name: "Pass Royale", price: 42 }
-      ]},
-      { id: "brawl", category: "games", name: "براول ستارز", icon: "⭐", status: "active", inputLabel: "وسم اللاعب (#Tag)", packages: [
-        { name: "30 جوهرة", price: 14 }, { name: "80 جوهرة", price: 35 }
-      ]},
-      { id: "blood_global", category: "games", name: "بلود سترايك العالمي", icon: "🔫", status: "active", inputLabel: "معرّف اللاعب (ID)", packages: [
-        { name: "100 ذهب", price: 8 }, { name: "500 ذهب", price: 36 }
-      ]},
-      { id: "yalla_ludo", category: "games", name: "مجوهرات يلا لودو", icon: "🎲", status: "out_of_stock", inputLabel: "معرّف اللاعب (ID)", packages: [
-        { name: "830 ماسة", price: 15 }
-      ]},
-      { id: "chatgpt", category: "subs", name: "ChatGPT Plus", icon: "🤖", status: "active", inputLabel: "البريد الإلكتروني للحساب", packages: [
-        { name: "اشتراك شهر واحد", price: 150 }
-      ]},
-      { id: "capcut", category: "subs", name: "CapCut Pro", icon: "🎬", status: "active", inputLabel: "البريد الإلكتروني", packages: [
-        { name: "اشتراك شهري", price: 45 }, { name: "اشتراك سنوي", price: 350 }
-      ]},
-      { id: "adobe", category: "subs", name: "Adobe Creative Cloud", icon: "🎨", status: "active", inputLabel: "البريد الإلكتروني", packages: [
-        { name: "اشتراك شهري", price: 95 }
-      ]},
-      { id: "telegram", category: "subs", name: "تلغرام Premium", icon: "✈️", status: "active", inputLabel: "معرّف تلغرام (@username)", packages: [
-        { name: "3 أشهر", price: 95 }, { name: "سنة كاملة", price: 290 }
-      ]},
-      { id: "duolingo", category: "subs", name: "Duolingo Super", icon: "🦉", status: "out_of_stock", inputLabel: "البريد الإلكتروني", packages: [
-        { name: "اشتراك شهري", price: 30 }
-      ]},
-      { id: "tiktok", category: "cards", name: "عملات تيك توك", icon: "🎵", status: "active", inputLabel: "معرّف تيك توك (@username)", packages: [
-        { name: "70 عملة", price: 7.5 }, { name: "350 عملة", price: 34 }, { name: "700 عملة", price: 66 }
-      ]},
-      { id: "starlink", category: "cards", name: "باقات ستارلينك", icon: "🛰️", status: "active", inputLabel: "البريد المرتبط بالطبق", packages: [
-        { name: "تجديد باقة شهري", price: 480 }
-      ]},
-      { id: "psn", category: "cards", name: "بطاقة بلايستيشن PSN", icon: "🎮", status: "active", inputLabel: "البريد أو واتساب للاستلام", packages: [
-        { name: "بطاقة 10$", price: 75 }, { name: "بطاقة 20$", price: 148 }
-      ]},
-      { id: "itunes", category: "cards", name: "بطاقات آيتونز iTunes", icon: "🍎", status: "active", inputLabel: "البريد أو واتساب للاستلام", packages: [
-        { name: "بطاقة 10$", price: 76 }, { name: "بطاقة 25$", price: 185 }
+      { id: "ff_auto", category: "games", name: "شحن فري فاير (شحن فوري)", icon: "🔥", status: "active", inputLabel: "معرّف اللاعب (Player ID)", packages: [
+        { name: "110 جوهرة", price: 12900 }, { name: "231 جوهرة", price: 25800 }
       ]}
     ];
 
@@ -757,6 +1163,20 @@
     let selectedProduct = null;
     let selectedPackage = null;
 
+    function getOrCreateAccountId() {
+      let accId = localStorage.getItem("hma_account_id");
+      if (!accId) {
+        accId = "HMA-" + Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem("hma_account_id", accId);
+      }
+      return accId;
+    }
+
+    function copyAccountId() {
+      const id = document.getElementById("accountIdText").textContent;
+      navigator.clipboard?.writeText(id).then(() => showToast("تم نسخ رقم الحساب: " + id)).catch(() => showToast(id));
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -764,11 +1184,53 @@
       setTimeout(() => { t.style.display = "none"; }, 3000);
     }
 
+    function openProfileModal() {
+      document.getElementById("customerNameInput").value = localStorage.getItem("hma_customer_name") || "";
+      document.getElementById("profileModal").classList.add("open");
+    }
+
     function saveCustomerName() {
       const name = document.getElementById("customerNameInput").value.trim();
       localStorage.setItem("hma_customer_name", name);
-      document.getElementById("greetingText").textContent = name ? `صباح الخير يا ${name}` : "أهلاً بك في متجر الشحن الرقمي";
-      showToast("تم حفظ الاسم");
+      updateNameUI(name);
+      closeModal("profileModal");
+      showToast("تم حفظ الاسم بنجاح");
+    }
+
+    function updateNameUI(name) {
+      const display = name || "زائر HMA Games";
+      document.getElementById("greetingText").textContent = name ? `أهلاً بك يا ${name}` : "أهلاً بك في متجر الشحن الرقمي";
+      document.getElementById("profileNameDisplay").textContent = display;
+      document.getElementById("avatarInitial").textContent = name ? name.charAt(0).toUpperCase() : "H";
+    }
+
+    function openInfoModal(key) {
+      const info = infoContents[key];
+      if (!info) return;
+      document.getElementById("infoModalTitle").textContent = info.title;
+      document.getElementById("infoModalBody").innerHTML = info.html;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function openWhatsAppReport() {
+      const accId = getOrCreateAccountId();
+      const url = buildWaLink(`مرحباً، أود الإبلاغ عن مشكلة في متجر HMA Games.
+رقم الحساب: ${accId}
+التفاصيل: `);
+      window.open(url, "_blank");
+    }
+
+    function shareStore() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: "HMA Games | متجر شحن الألعاب والبطاقات الرقمية",
+          text: "اشحن ألعابك وبطاقاتك الرقمية بسرعة وأمان عبر متجر HMA Games:",
+          url: url
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(url).then(() => showToast("تم نسخ رابط المتجر للمشاركة")).catch(() => showToast(url));
+      }
     }
 
     function setCategory(cat, btn) {
@@ -850,7 +1312,7 @@
           </div>
           <div style="font-size:12px; color:var(--text-muted); line-height:1.7;">
             <div>رقم الطلب: <b style="color:var(--text-main);">${o.order_id}</b></div>
-            <div>الباقة: ${o.package_name} — السعر: <b style="color:var(--gold-1);">${o.price_local}</b></div>
+            <div>الباقة: ${o.package_name} — السعر: <b style="color:var(--gold-1);">${o.price_local} ج.س</b></div>
             <div>المعرّف: ${o.player_id}</div>
           </div>
         </div>
@@ -888,7 +1350,7 @@
       grid.innerHTML = selectedProduct.packages.map((pkg, idx) => `
         <div class="pkg-card ${selectedPackage && selectedPackage.name === pkg.name ? 'selected' : ''}" onclick="selectPackage(${idx})">
           <div class="pkg-title">${pkg.name}</div>
-          <div class="pkg-price">${pkg.price} د.ل / ج.س</div>
+          <div class="pkg-price">${pkg.price} ج.س</div>
         </div>
       `).join("");
     }
@@ -906,24 +1368,22 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    // =========================================================================
     // 1. جلب المنتجات والأسعار المحدثة من Google Sheets
-    // =========================================================================
     async function loadProductsFromSheet() {
       const statusEl = document.getElementById("syncStatus");
       try {
         const res = await fetch(`${API_URL}?action=products`);
         const data = await res.json();
         if (data.ok && data.products && data.products.length > 0) {
-          // تجميع الباقات حسب اسم اللعبة
           const grouped = {};
           data.products.forEach(row => {
-            const key = row.game_name;
+            const key = (row.game_name || "").trim();
+            if (!key) return;
             if (!grouped[key]) {
               grouped[key] = {
                 id: row.id,
                 category: row.category || "games",
-                name: row.game_name,
+                name: key,
                 icon: row.category === "subs" ? "✨" : (row.category === "cards" ? "🎫" : "🎮"),
                 status: row.status || "active",
                 inputLabel: row.category === "subs" ? "البريد الإلكتروني أو معرّف الحساب" : "معرّف اللاعب (Player ID)",
@@ -935,9 +1395,14 @@
               price: row.price_local
             });
           });
-          catalog = Object.values(grouped);
-          renderProducts();
-          statusEl.textContent = "🟢 محدث من الشيت";
+          const list = Object.values(grouped);
+          if (list.length > 0) {
+            catalog = list;
+            renderProducts();
+            statusEl.textContent = "🟢 محدث من الشيت";
+          } else {
+            statusEl.textContent = "🟡 قائمة افتراضية";
+          }
         } else {
           statusEl.textContent = "🟡 قائمة افتراضية";
         }
@@ -947,9 +1412,7 @@
       }
     }
 
-    // =========================================================================
     // 2. إرسال طلب شراء إلى ورقة Orders في Google Sheets
-    // =========================================================================
     async function submitOrder() {
       const playerId = document.getElementById("playerIdInput").value.trim();
       const notes = document.getElementById("orderNotesInput").value.trim();
@@ -1008,9 +1471,7 @@
       }
     }
 
-    // =========================================================================
     // 3. إرسال طلب شحن محفظة إلى ورقة Wallet_Requests في Google Sheets
-    // =========================================================================
     async function submitTopup() {
       const method = document.getElementById("topupMethod").value;
       const amount = Number(document.getElementById("topupAmount").value);
@@ -1063,11 +1524,15 @@
 
     // Initialization
     document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("accountIdText").textContent = getOrCreateAccountId();
       const savedName = localStorage.getItem("hma_customer_name") || "";
-      if (savedName) {
-        document.getElementById("customerNameInput").value = savedName;
-        document.getElementById("greetingText").textContent = `صباح الخير يا ${savedName}`;
-      }
+      updateNameUI(savedName);
+
+      // Setup WhatsApp links
+      const defaultWa = buildWaLink("مرحباً، أود الاستفسار عن خدمات متجر HMA Games.");
+      document.getElementById("floatingWaBtn").href = defaultWa;
+      document.getElementById("socialWaBtn").href = defaultWa;
+
       renderProducts();
       loadProductsFromSheet();
     });
