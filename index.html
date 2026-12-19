@@ -989,6 +989,14 @@
       </div>
 
       <div class="form-group">
+        <label>طريقة الدفع</label>
+        <select id="paymentMethodSelect" class="form-control">
+          <option value="wallet">الدفع من رصيد المحفظة (خصم فوري)</option>
+          <option value="direct">الدفع المباشر / تحويل (تأكيد لاحق)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
         <label>ملاحظات (اختياري)</label>
         <input type="text" id="orderNotesInput" class="form-control" placeholder="أي تفاصيل إضافية..." />
       </div>
@@ -1081,7 +1089,7 @@
     // =========================================================================
     // الإعدادات الأساسية (رابط الـ API ورقم الواتساب)
     // =========================================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbwUpNuVgKjKCXHNHYZdI5g8hF56gbsKyJLfKJVpPFKj0RKfslezIY5P-n5RjOB1zrkT/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyeSCghLUNgeMDKT2cZxEjVpd-TzZlxCVonUhTdFi0GyzHdjD24y8deHjIrKwPb9qAF/exec";
 
     // ضع رقم الواتساب الخاص بك هنا بصيغة دولية بدون علامة + (مثال: 218912345678 أو 249912345678)
     const WHATSAPP_NUMBER = "249998040864";
@@ -1439,8 +1447,13 @@
       btn.disabled = true;
       btn.textContent = "جاري الإرسال...";
 
+      const payMethod = document.getElementById("paymentMethodSelect").value;
+      const accId = getOrCreateAccountId();
+
       const payload = {
         type: "order",
+        account_id: accId,
+        payment_method: payMethod,
         customer_name: customerName,
         game_name: selectedProduct.name,
         package_name: selectedPackage.name,
@@ -1457,13 +1470,19 @@
         });
         const result = await res.json();
         if (result.ok) {
+          if (result.balance !== null && typeof result.balance !== "undefined") {
+            document.getElementById("walletBalance").textContent = Number(result.balance).toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            });
+          }
           localOrders.unshift({
             order_id: result.order_id,
             game_name: selectedProduct.name,
             package_name: selectedPackage.name,
             player_id: playerId,
             price_local: selectedPackage.price,
-            status: "قيد الانتظار"
+            status: result.status || "قيد الانتظار"
           });
           localStorage.setItem("hma_orders", JSON.stringify(localOrders));
           closeModal("orderModal");
@@ -1499,8 +1518,10 @@
       btn.disabled = true;
       btn.textContent = "جاري الإرسال...";
 
+      const accId = getOrCreateAccountId();
       const payload = {
         type: "wallet",
+        account_id: accId,
         customer_name: customerName,
         method: method,
         reference_no: refNo,
